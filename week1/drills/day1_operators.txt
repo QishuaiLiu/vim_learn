@@ -1,0 +1,114 @@
+============================================================
+ Day 1 drill — operators × motions
+============================================================
+Use only:  d, c, y, p, P
+           w/W, e/E, b/B
+           0, ^, $, gg, G
+           D, C, Y, x, s, S
+           counts (e.g. 3w, d2e)
+No arrow keys. No mouse. Esc out before navigating.
+
+Strategy: read each task, plan the keystrokes in your head,
+then execute. Save with :w between tasks if you want.
+============================================================
+
+
+─── Task 1: delete a word in the middle ─────────────────────
+Hint: place cursor on R of REMOVE, then  dw
+
+keep this REMOVE keep this
+TARGET ► keep this  keep this
+(the double space is fine for this drill)
+
+
+─── Task 2: change a misspelled word ────────────────────────
+Hint: cursor anywhere on "wrng", then  ciw  → type "right" → Esc
+
+this is wrng
+TARGET ► this is right
+
+
+─── Task 3: delete to end of line ───────────────────────────
+Hint: cursor on the slash, move one right with l, then  D
+(or use f/ then l then D)
+
+keep me / DELETE EVERYTHING AFTER THE SLASH
+TARGET ► keep me /
+
+
+─── Task 4: delete 3 words at once ──────────────────────────
+Hint: cursor at "alpha", then  d3w
+
+alpha bravo charlie delta echo
+TARGET ► delta echo
+
+
+─── Task 5: yank a line and duplicate it below ──────────────
+Hint:  yyp
+
+copy me, then duplicate this line
+TARGET ►
+copy me, then duplicate this line
+copy me, then duplicate this line
+
+
+─── Task 6: jump end → top → end ────────────────────────────
+Hint: G, then gg, then G again. Just practice the jump.
+
+
+─── Task 7: uppercase a single word ─────────────────────────
+Hint:  gUiw  on "shout"
+
+please shout this word
+TARGET ► please SHOUT this word
+
+
+─── Task 8: indent a block by one shiftwidth ────────────────
+Hint: cursor on first line, V (line-visual), j j to extend, then >
+(or in normal mode: 3>>)
+
+line one
+line two
+line three
+
+TARGET (each line indented by shiftwidth):
+    line one
+    line two
+    line three
+
+
+─── Task 9: delete inside, leave the boundaries ─────────────
+Hint: cursor anywhere on the inner words, di"  …wait, that's day 2!
+For day 1 you can do this with motions only:
+  cursor at the first ", l, dt"
+
+Greeting was "old text here" yesterday.
+TARGET ► Greeting was "" yesterday.
+
+
+─── Task 10: change to end of line ──────────────────────────
+Hint:  C  (= c$). Cursor on first char of the part you want to replace.
+
+let result = some_old_expression_to_replace;
+TARGET ► let result = newValue;
+
+
+─── Task 11: count + motion ─────────────────────────────────
+Hint:  10j  jumps 10 lines down. Try 5w to skip 5 words.
+
+a b c d e f g h i j
+TARGET (delete first 5 words with d5w) ►
+f g h i j
+
+
+─── Task 12: delete 2 lines ─────────────────────────────────
+Hint:  2dd
+
+delete me 1
+delete me 2
+keep me
+
+TARGET ► keep me
+
+
+─── End of Day 1 ─── Save with :w, tick day 1 in progress.md.

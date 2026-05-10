@@ -1,0 +1,82 @@
+============================================================
+ Day 3 drill — f / F / t / T  and  ; / ,
+============================================================
+ Use only these motions today (plus operators d, c, y).
+   f{c}  jump to next  c
+   F{c}  jump to previous  c
+   t{c}  jump to char BEFORE next c (think "till")
+   T{c}  jump to char AFTER previous c
+   ;     repeat last f/F/t/T forward
+   ,     repeat last f/F/t/T backward
+
+ Try each task without looking at the hints first.
+============================================================
+
+
+─── Task 1: jump to a specific character ───────────────────
+Cursor at start of line. Use  f@  to land on '@'.
+
+contact me at the @ sign somewhere in this line
+
+
+─── Task 2: delete up to (not including) a comma ───────────
+Hint:  dt,
+delete until the comma, keep this part
+TARGET ► , keep this part
+
+
+─── Task 3: delete through and including a closing paren ───
+Hint:  df)
+the function call(remove this whole thing) keep this
+TARGET ► the function call keep this
+
+
+─── Task 4: change inside the second quoted region ─────────
+Hint: from line start, use  2f"  to land on the opening quote
+of the second string, then  ci"
+config = { name: "alice", role: "engineer" }
+TARGET ► config = { name: "alice", role: "developer" }
+
+
+─── Task 5: chain ; to walk through periods ────────────────
+Hint:  f.  then  ;  ;  ;  to step through dots.
+one. two. three. four. five.
+
+
+─── Task 6: jump backward with F ───────────────────────────
+Hint: cursor at end of line, F{ to land on the opening brace.
+some text { with a brace } at the end
+
+
+─── Task 7: yank to (but not through) a semicolon ──────────
+Hint:  yt;
+const value = compute(x, y) + offset; final
+TARGET (after p somewhere) ► you should have copied
+"const value = compute(x, y) + offset"
+
+
+─── Task 8: T — delete back through past a character ───────
+Hint: cursor at end of line. Use  dT=  → deletes back to just AFTER the '='.
+let total = remove_everything_after_equals_back_to_word
+TARGET (cursor at end, dT=, then x to remove the trailing space if any) ►
+let total =
+
+
+─── Task 9: combine count + f ──────────────────────────────
+Hint:  3f.  jumps to the third period.
+a.b.c.d.e.f.g
+TARGET (place cursor at start, 3f. then x) ► a.b.cd.e.f.g
+(removed the third period)
+
+
+─── Task 10: cf as a "change up to and including" pattern ──
+This is the workhorse for editing inside arbitrary delimiters
+that vim doesn't have a text object for.
+
+Replace the URL up through the closing >:
+link = <https://old.example.com/path?query=1> rest of line
+Hint: cursor on the '<', then  cf>  → type new content → Esc.
+TARGET ► link = <NEW_URL> rest of line
+
+
+─── End of Day 3 ─── Save and tick day 3 in progress.md.

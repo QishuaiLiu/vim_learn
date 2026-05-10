@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Launch nvim with the project's minimal practice config — no plugins,
+# no LSP, no completion. Pure vim for muscle-memory training.
+#
+# Usage:
+#   ./practice                              # opens README.md
+#   ./practice week1/drills/day1_operators.txt
+#   ./practice -O lesson.md drills/day1_operators.txt    # split layout
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# -u <file>  → use this vimrc, skip user config
+# -i NONE    → no shada/viminfo (keeps practice runs isolated)
+# --noplugin → don't load runtime plugins
+exec vi -u "$DIR/practice.vimrc" -i NONE --noplugin "${@:-$DIR/README.md}"
